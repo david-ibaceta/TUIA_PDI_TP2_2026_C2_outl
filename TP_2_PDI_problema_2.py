@@ -5,6 +5,10 @@ import cv2
 import numpy as np
 import matplotlib.pyplot as plt
 import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+IMG_PATH = BASE_DIR / "images"
 
 ploteos = True # Variable para controlar muestra de ploteos intermedios
 detectados = 0
@@ -27,7 +31,7 @@ images = ["img01.png",
 # Iteramos sobre cada imagen
 for img in images:
     # Cargamos la imagen original
-    path_imagen = f'./{img}'
+    path_imagen = IMG_PATH / img
     imagen_orig = cv2.imread(path_imagen)
     
     
@@ -69,7 +73,7 @@ for img in images:
       if ploteos:
           plt.figure(figsize=(10, 10))
           plt.imshow(imagen_binaria, cmap='gray')
-          plt.title(f'Imagen Binaria - Umbral: {th}')
+          plt.title(f'Imagen {img} Binaria - Umbral: {th}')
           #plt.axis('off')
           plt.draw()
           plt.waitforbuttonpress(1)

@@ -3,11 +3,15 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+IMG_PATH = BASE_DIR / "images"
 
 # ---------------------------------------------------------
 # 1. CARGA Y NORMALIZACIÓN DE LA IMAGEN
 # ---------------------------------------------------------
-img_cruda = cv2.imread('C:/TUIA_PDI_2026_C2/TP_2/git/TUIA_PDI_TP2_2026_C2_outl/monedas.jpg')
+img_cruda = cv2.imread(IMG_PATH / 'monedas.jpg')
 if img_cruda is None:
     raise FileNotFoundError("No se encontró la imagen 'monedas.jpg'")
 
