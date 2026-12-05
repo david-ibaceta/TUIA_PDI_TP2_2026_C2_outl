@@ -78,6 +78,13 @@ cv2.floodFill(floodfilled, mask, (0, 0), 255)
 # 4. Recortamos el marco de 1 píxel para volver al tamaño original
 floodfilled = floodfilled[1:-1, 1:-1]
 
+plt.imshow(floodfilled, cmap='gray')
+plt.title("Resultado de Flood Fill")
+plt.axis('off')
+plt.pause(12)
+plt.close()
+
+
 # Invierte la imagen y nos quedamos sólo con los huecos en blanco
 filled_holes = cv2.bitwise_not(floodfilled)
 
@@ -124,7 +131,7 @@ rois_dados_inv = []
 
 for cnt in contours:
     area = cv2.contourArea(cnt)
-    if area < 400:  # Filtrar ruido menor
+    if area < 4:                                        #400:  # Filtrar ruido menor
         continue
 
     perimetro = cv2.arcLength(cnt, True)
@@ -151,8 +158,8 @@ for cnt in contours:
         # Contamos la cantidad de puntitos
         valor_dado = 0
         area_dado_inner = (bw - 2*mx) * (bh - 2*my)
-        min_p_area = area_dado_inner * 0.015
-        max_p_area = area_dado_inner * 0.08
+        min_p_area = 1                                                  #area_dado_inner * 0.015
+        max_p_area = 6000                                               #area_dado_inner * 0.08
         
         for p_cnt in pip_cnts:
             p_area = cv2.contourArea(p_cnt)
