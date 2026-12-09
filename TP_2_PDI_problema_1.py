@@ -81,7 +81,7 @@ floodfilled = floodfilled[1:-1, 1:-1]
 plt.imshow(floodfilled, cmap='gray')
 plt.title("Resultado de Flood Fill")
 plt.axis('off')
-plt.pause(12)
+plt.pause(2)
 plt.close()
 
 
@@ -131,7 +131,7 @@ rois_dados_inv = []
 
 for cnt in contours:
     area = cv2.contourArea(cnt)
-    if area < 4:                                        #400:  # Filtrar ruido menor
+    if area < 4:                                                         #400:  # Filtrar ruido menor
         continue
 
     perimetro = cv2.arcLength(cnt, True)
@@ -245,7 +245,7 @@ for i, m in enumerate(monedas_cnts):
     (cx, cy), radius = cv2.minEnclosingCircle(cnt)
     
     cv2.drawContours(img_classified, [cnt], -1, (0, 200, 0), -1)
-    cv2.circle(img_classified, (int(cx), int(cy)), int(radius), (0, 255, 0), 2)
+    cv2.circle(img_classified, (int(cx), int(cy)), int(radius), (0, 255, 0), -1)
     cv2.putText(img_classified, f"M{i+1}", (int(cx)-10, int(cy)+4),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.4, (255, 255, 255), 1)
     
